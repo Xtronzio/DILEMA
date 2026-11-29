@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#101d32">
+<meta name="description" content="Comparador neutral de programas electorales para las generales españolas del 29N de 2026. Fuentes oficiales y propuestas por materias.">
+<title>29N · Comparador de programas electorales</title>
+<style>
+:root{--navy:#0e1c31;--navy2:#182941;--accent:#3278eb;--accentsoft:#eaf2ff;--ink:#19283c;--muted:#667789;--line:#dce3ea;--wash:#f5f7fa;--white:#fff;--good:#e3f3eb;--goodfg:#18704a;--amber:#fff3db;--amberfg:#8d651c;--danger:#ffebeb;--dangerfg:#9e3f43;--shadow:0 10px 32px rgba(11,30,53,.06);--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}a{color:#1764ca;text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;cursor:pointer}::selection{background:#cfdefd}
+.top{background:var(--navy);color:#fff;padding:22px max(22px,calc((100vw - 1480px)/2));position:relative;overflow:hidden}.top:after{content:"";position:absolute;right:-80px;top:-120px;height:440px;width:440px;border:1px solid rgba(255,255,255,.07);border-radius:50%;box-shadow:0 0 0 54px rgba(255,255,255,.018),0 0 0 108px rgba(255,255,255,.02);pointer-events:none}.brandline{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.brand{display:flex;gap:13px;align-items:center}.mark{border:1px solid #7b92b5;display:flex;align-items:center;justify-content:center;width:45px;height:45px;border-radius:12px;font-weight:800;font-size:17px;letter-spacing:-1px;background:#243550}.brand h1{font-size:18px;line-height:1.05;margin:0;font-weight:760;letter-spacing:-.5px}.brand small{display:block;color:#b2c3d8;font-size:10px;letter-spacing:2px;font-weight:700;margin-top:5px}.tag-top{border:1px solid #3b516e;color:#ccdef0;font-size:12px;border-radius:50px;padding:8px 12px}.hero{padding:24px 0 10px;position:relative;z-index:1;max-width:900px}.hero h2{font-size:clamp(27px,3.6vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:6px 0 12px;font-weight:760}.hero p{font-size:14px;color:#c3d1e2;margin:0;max-width:760px}.hero .eyebrow{color:#b6d8ff;letter-spacing:2px;font-size:11px;font-weight:750;text-transform:uppercase}
+.tabs-wrap{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}.tabs{max-width:1480px;padding:0 22px;margin:auto;display:flex;gap:3px;align-items:center;overflow:auto}.tab{background:none;border:0;padding:16px 17px;color:#728192;white-space:nowrap;font-weight:700;border-bottom:3px solid transparent}.tab.active{color:#194b98;border-bottom-color:#3478e7}.tab:hover{background:#f7f9fc}.tabs .right{margin-left:auto;display:flex;gap:8px;white-space:nowrap}.headerbutton{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:680;color:var(--ink)}.headerbutton:hover{background:var(--accentsoft)}
+.shell{max-width:1480px;margin:0 auto;padding:24px 22px 70px;display:grid;grid-template-columns:298px minmax(0,1fr);gap:22px;align-items:start}.sidebar{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow-y:auto;scrollbar-width:thin}.panel,.sheet,.stat,.callout{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel{padding:19px;margin-bottom:13px}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h3{font-size:13px;letter-spacing:.1px;margin:0;font-weight:800}.textsub{color:var(--muted);font-size:12px}.inlineaction{border:0;background:none;color:#2361b9;font-size:12px;font-weight:720;padding:3px}.searchbox{display:flex;align-items:center;border:1px solid #cfd7e3;background:white;border-radius:10px;padding:0 12px;gap:9px}.searchbox:focus-within{outline:3px solid #dce9ff;border-color:#5190eb}.searchbox input{border:0;outline:0;min-width:0;width:100%;padding:12px 0;color:var(--ink);background:none}.searchico{color:#7d8b9e;font-size:18px}.partyoptions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.partycheck{border:1px solid #dce3ea;border-radius:9px;display:flex;align-items:center;gap:7px;padding:9px 8px;min-width:0;cursor:pointer;font-size:12px;font-weight:760;transition:.15s background}.partycheck:hover{background:#eef4fd}.partycheck.on{border-color:#89b4f6;background:#edf4ff}.partycheck input{width:16px;height:16px;margin:0;flex:none}.partycheck .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.quick button,.topicbtn{border:1px solid #dce3ea;background:white;color:#40546b;border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:670}.quick button:hover,.topicbtn:hover{background:#eaf2ff}.topiclist{display:grid;grid-template-columns:1fr 1fr;gap:6px}.topicbtn{text-align:left;display:flex;align-items:center;min-width:0;gap:5px;font-size:11px;padding:7px 8px}.topicbtn.on{background:#eaf2ff;border-color:#86b3f8;color:#195cad}.topicbtn .check{margin-left:auto;font-size:12px}.topicbtn .ttext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tinyrow{display:flex;gap:9px;align-items:center;margin-top:11px;color:#52657a;font-size:12px}.tinyrow input{flex:none}.note-side{color:#68778a;font-size:11.5px;line-height:1.5;margin-top:8px}
+.content{min-width:0}.section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:14px}.section-title h2{margin:0 0 3px;font-size:22px;letter-spacing:-.5px}.section-title p{margin:0;color:var(--muted);font-size:13px}.smallactions{display:flex;gap:7px;align-items:center}.btn{border:1px solid #ccd7e4;background:#fff;color:#213752;font-weight:720;padding:9px 12px;border-radius:10px;font-size:12px;white-space:nowrap}.btn:hover{background:#f3f7ff;border-color:#9fbbe7}.btn.primary{background:#1d5fc5;border-color:#1d5fc5;color:white}.btn.primary:hover{background:#1b519f}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{padding:17px}.stat .n{font-size:27px;font-weight:800;letter-spacing:-1.1px;line-height:1.1}.stat .label{font-size:12px;color:var(--muted);margin-top:5px}.callout{background:#fff;border-left:4px solid #618dcf;padding:14px 17px;margin:0 0 15px;color:#445870;font-size:12.6px;line-height:1.65}.callout b{color:#1b314d}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{background:#edf4ff;border:1px solid #d4e5fe;border-radius:50px;color:#275a96;padding:6px 10px;font-size:11px;font-weight:700}.seg{display:flex;background:#edf1f7;padding:3px;border-radius:9px;gap:2px}.seg button{border:0;background:transparent;padding:7px 11px;color:#5d7185;font-size:12px;font-weight:700;border-radius:7px}.seg button.on{background:white;box-shadow:0 2px 5px #1c304a12;color:#245b9f}.sheet{margin-bottom:14px;overflow:hidden}.sheet-head{padding:17px 19px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #edf1f5}.num{font-size:11px;font-weight:850;color:#2a6bc8;background:#eaf2ff;padding:8px;border-radius:8px;min-width:37px;text-align:center}.sheet-head h3{margin:0;font-size:16px;letter-spacing:-.3px}.sheet-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.comparegrid{display:grid;gap:0}.comparisoncard{padding:17px 18px;border-right:1px solid #edf1f5;min-width:0}.comparisoncard:last-child{border-right:0}.partyline{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}.pl-left{display:flex;align-items:center;gap:8px;min-width:0}.dot{width:8px;height:8px;border-radius:3px;flex:none}.pnamehead{font-size:12px;font-weight:820;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini-status{display:inline-block;padding:3px 7px;border-radius:50px;font-size:10px;line-height:1.4;font-weight:750;white-space:nowrap}.mini-status.ok{background:var(--good);color:var(--goodfg)}.mini-status.warn{background:var(--amber);color:var(--amberfg)}.mini-status.err{background:var(--danger);color:var(--dangerfg)}.position{font-size:13px;line-height:1.62;min-height:88px;color:#293d52;margin:0 0 13px}.missing{color:#8b98a5;font-style:italic}.sourcelink{font-size:11.5px;font-weight:700;display:inline-flex;gap:5px;align-items:center}.sourcelink:hover{text-decoration:underline}.footremark{padding:10px 18px;background:#fbfcfe;border-top:1px solid #edf1f5;font-size:11px;color:#8291a3}.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:white;box-shadow:var(--shadow);margin-bottom:15px}.tbl{border-collapse:separate;border-spacing:0;min-width:750px;width:100%;table-layout:fixed}.tbl th,.tbl td{border-bottom:1px solid #e6ebf1;border-right:1px solid #e6ebf1;vertical-align:top;padding:13px 13px;font-size:12px;line-height:1.6;min-width:210px}.tbl td:last-child,.tbl th:last-child{border-right:0}.tbl tr:last-child td{border-bottom:0}.tbl th{background:#f1f5fa;position:sticky;top:0;text-align:left;z-index:2;font-size:13px}.tbl th.topiccol,.tbl td.topiccol{position:sticky;left:0;z-index:3;background:#f8fafc;width:165px;min-width:165px;max-width:165px}.tbl th.topiccol{z-index:4;background:#edf2f9}.tbl .tdsource{display:block;margin-top:9px}.topicname{font-weight:810;font-size:12.5px}.topicdetail{color:#718092;font-size:11px;font-weight:450;margin-top:6px}.tagline{color:#708298;font-size:11px;line-height:1.5}.partyrow{display:flex;align-items:center;gap:9px}.profilehead{display:flex;align-items:flex-start;gap:17px;padding:21px}.bigavatar{display:grid;place-items:center;background:#eff4fa;border:1px solid #e0e7ef;border-radius:14px;font-size:21px;font-weight:850;color:#41546a;padding:12px;min-width:62px;height:62px}.profilehead h2{margin:0 0 5px;font-size:23px;line-height:1.2}.profilehead .meta{color:#677c90;font-size:12px;margin-bottom:9px}.profile-content{padding:0 20px 20px}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.profileitem{border:1px solid #e1e8f0;border-radius:12px;padding:15px;background:#fcfdff}.profileitem h4{font-size:13px;margin:0 0 8px}.profileitem p{font-size:12.8px;line-height:1.65;margin:0;color:#344b61}.filerow{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 18px;border-bottom:1px solid #edf1f5}.filerow:last-child{border:0}.filerow h4{font-size:13px;margin:0 0 5px}.filerow p{font-size:12px;color:#697c8f;margin:0}.filebuttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.filebuttons a{font-weight:750;font-size:11.5px;border:1px solid #d5e2f4;padding:7px 10px;border-radius:9px;white-space:nowrap}.method{padding:25px 29px}.method h2{font-size:22px}.method h3{font-size:16px;margin-top:25px}.method p,.method li{font-size:13px;line-height:1.8;color:#42576a}.method code{padding:3px 5px;background:#eef2f6;border-radius:5px}.empty{background:white;border:1px dashed #c7d3e2;padding:45px 25px;text-align:center;color:#60738a;border-radius:13px}.empty strong{display:block;color:#273b52;margin-bottom:7px;font-size:15px}.footer{text-align:center;border-top:1px solid #e3e8ef;font-size:11.5px;color:#8491a1;margin-top:30px;padding:26px 10px 0}.footlink{font-weight:700}.btn-glyph{font-size:16px;line-height:1}.mobilefilter-toggle{display:none}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1080px){.shell{grid-template-columns:250px minmax(0,1fr);gap:14px;padding:16px}.comparisoncard{padding:13px}.profile-grid{grid-template-columns:1fr}.tabs .right{margin-left:auto}}@media(max-width:780px){.top{padding:18px 17px 23px}.hero{padding:24px 0 4px}.hero h2{font-size:30px}.tag-top{display:none}.shell{display:block;padding:15px 13px 50px}.mobilefilter-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;margin-bottom:12px;background:#fff;border:1px solid #d7e2ef;border-radius:10px;color:#1d4f9a;font-weight:750}.mobilefilter-toggle span{font-size:12px}.sidebar{display:none;position:static;max-height:none;grid-template-columns:1fr 1fr;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}.panel{margin:0;padding:14px}.sidebar.open{display:grid}.sidebar .panel:first-child{grid-column:1/-1}.sidebar .panel:nth-child(2){grid-column:1/-1}.sidebar .panel:nth-child(3){grid-column:1/-1}.partyoptions{grid-template-columns:repeat(4,1fr)}.topiclist{grid-template-columns:repeat(3,1fr)}.tabs{padding:0 8px}.tab{padding:13px 12px;font-size:12px}.tabs .right{gap:3px}.headerbutton{padding:6px 8px;font-size:11px}.stats{gap:6px}.stat{padding:12px}.stat .n{font-size:21px}.section-title h2{font-size:20px}.comparegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.comparisoncard{border-bottom:1px solid #edf1f5}.comparisoncard:nth-child(2n){border-right:0}.smallactions{flex-wrap:wrap}}@media(max-width:480px){.brand h1{font-size:16px}.hero h2{font-size:28px}.sidebar{display:none}.sidebar.open{display:block}.panel{margin-bottom:10px}.partyoptions{grid-template-columns:repeat(3,minmax(0,1fr))}.topiclist{grid-template-columns:repeat(2,minmax(0,1fr))}.comparegrid{grid-template-columns:1fr!important}.comparisoncard{border-right:0}.position{min-height:0}.stats{grid-template-columns:repeat(3,1fr)}.stat .label{font-size:10px}.section-title{align-items:start;flex-wrap:wrap}.profilehead{padding:15px}.profile-content{padding:0 13px 15px}.filerow{align-items:start;flex-direction:column}.filebuttons{justify-content:flex-start}.method{padding:18px}.toolbar{align-items:flex-start}.tabs .right .printbtn{display:none}} 
+@page{size:A4 landscape;margin:11mm}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fff;font-size:10pt}.top{padding:0;background:#fff;color:#111;min-height:0}.top:after,.brandline,.tabs-wrap,.sidebar,.smallactions,.toolbar .seg,.toolbar .pills,.footer,.screenonly{display:none!important}.hero{padding:0 0 12px}.hero h2{font-size:23px;color:#14243d;margin:0 0 8px}.hero p{color:#627287;font-size:10px}.shell{display:block;padding:0 0}.section-title h2{font-size:17px}.stats{display:none}.callout{background:#fff;box-shadow:none;border:1px solid #d9e3ee;margin-bottom:11px}.sheet{break-inside:avoid;box-shadow:none;margin:0 0 11px;border:1px solid #d1dce6}.sheet-head{padding:9px 10px}.comparisoncard{padding:8px 10px}.position{font-size:10px;min-height:0}.mini-status{font-size:8px}.sourcelink{font-size:9px}.table-scroll{overflow:visible;box-shadow:none}.tbl{min-width:0;table-layout:fixed}.tbl th,.tbl td{min-width:0;padding:7px;font-size:9.3px;line-height:1.45}.tbl th.topiccol,.tbl td.topiccol{width:115px;min-width:0;max-width:115px}.tbl a{word-break:break-word}.profileitem{break-inside:avoid}.filerow{break-inside:avoid}.note-side{display:none}}
+
+/* R02 · Opciones del cuestionario y resumen privado */
+.tabcount{background:#edf3fe;color:#215fa8;border-radius:30px;font-size:10px;padding:2px 6px;margin-left:3px}
+.vote-selector{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 11px;border:1px solid #ced9e8;background:#f8fafc;border-radius:10px;color:#335376;font-size:12px;font-weight:760;cursor:pointer;transition:background .15s,border-color .15s}
+.vote-selector:hover{background:#edf4ff;border-color:#8ab4ee}.vote-selector.checked{background:#dff0e9;color:#125e45;border-color:#68a98d}.vote-selector input{flex:none;margin:0;accent-color:#167d5a;width:18px;height:18px}
+.comparisoncard.chosen,.tbl td.chosen{background:#f3fbf7}.tbl td .vote-selector{padding:7px 9px;font-size:11px}.tbl td .vote-selector input{width:16px;height:16px}
+.choose-none{border:1px dashed #ccd7e5;background:#fff;color:#5d7083;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700}.choose-none.on{background:#e8ecf1;color:#26394d;border-style:solid}.choose-none:hover{background:#f1f5fa}
+.answerfoot{border-top:1px solid #edf1f5;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fafcff;flex-wrap:wrap;color:#687d8f;font-size:11px}
+.answers-cta{padding:16px 18px;background:#eef5ff;border:1px solid #bfd5f5;border-radius:13px;display:flex;justify-content:space-between;gap:13px;align-items:center;margin-top:16px;flex-wrap:wrap}.answers-cta strong{display:block;font-size:14px;color:#1b3c69}.answers-cta p{font-size:12px;color:#526d8b;margin:3px 0 0}
+.q-progress-wrap{margin:14px 0 20px}.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;font-size:12px;color:#61758b;font-weight:700}.q-meter{height:10px;overflow:hidden;background:#e6ebf2;border-radius:30px}.q-meter>span{display:block;height:100%;background:#267dbe;border-radius:30px;transition:width .15s}.q-dots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:14px 0 22px}.q-dot{height:8px;border:0;padding:0;border-radius:6px;background:#d4dce7}.q-dot.done{background:#1f916d}.q-dot.current{outline:2px solid #2469c6;outline-offset:2px;background:#6ea3ec}
+.question-card{padding:23px}.question-card .q-sub{font-size:12px;color:#657b91;margin:4px 0 16px}.question-card h3{font-size:22px;line-height:1.2;letter-spacing:-.5px;margin:0}
+.q-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.q-option{display:flex;flex-direction:column;background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:16px;gap:8px;min-width:0}.q-option.chosen{border:2px solid #53a184;background:#f2fbf6;padding:15px}.q-option .position{min-height:0;margin:2px 0;flex:1}.q-option .vote-selector{margin:0}.q-option .partyline{margin:0}
+.q-controls{display:flex;gap:9px;justify-content:space-between;align-items:center;border-top:1px solid #edf1f5;padding-top:17px;margin-top:19px;flex-wrap:wrap}.q-controls .right-controls{display:flex;gap:9px;flex-wrap:wrap}.q-note{font-size:12px;color:#607486;line-height:1.6;margin:10px 0}
+.result-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.result-tile{padding:18px;border:1px solid #dce4ed;border-radius:12px;background:#fff}.result-tile strong{display:block;font-size:28px;line-height:1.1;color:#1d3858}.result-tile span{font-size:11px;color:#62798f}
+.result-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}.result-panel{padding:19px}.result-panel h3{margin:0 0 8px;font-size:16px}.result-panel p{color:#617589;font-size:12px;line-height:1.6}
+.result-party{padding:10px 0;border-bottom:1px solid #e9eef3}.result-party:last-child{border:0}.result-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:750;margin-bottom:6px}.result-line .count{color:#45607b;font-size:11px;white-space:nowrap}.result-meter{height:8px;border-radius:20px;background:#edf1f5;overflow:hidden}.result-meter>span{display:block;background:#5d8fbd;height:100%;border-radius:20px}
+.result-row{border-bottom:1px solid #e9eef3;padding:12px 0}.result-row:last-child{border-bottom:0}.result-row .topline{display:flex;align-items:center;justify-content:space-between;gap:11px;font-size:13px;font-weight:800}.result-row p{margin:5px 0 6px;font-size:12px;line-height:1.55;color:#3b536b}.result-row .unanswered{color:#8b9bae;font-style:italic}.result-row a{font-size:11px}
+.reset-confirm{border:1px solid #efd4d4;border-radius:12px;padding:13px;background:#fff5f5;margin:12px 0;font-size:12px}.reset-confirm strong{display:block;margin-bottom:8px}.reset-confirm .btn{margin-right:7px}
+@media(max-width:950px){.result-columns{grid-template-columns:1fr}.q-options{grid-template-columns:1fr}.q-dots{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:650px){.question-card{padding:17px}.result-overview{gap:6px}.result-tile{padding:12px}.result-tile strong{font-size:23px}.result-tile span{font-size:10px}.q-controls .right-controls{width:100%;justify-content:flex-end}.answers-cta .btn{width:100%}}
+@media print{.vote-selector,.choose-none,.answers-cta,.q-controls,.q-dots,.reset-confirm,.tabcount,.q-note{display:none!important}.result-columns{display:block}.result-panel{break-inside:auto;box-shadow:none;margin-bottom:10px}.result-row{break-inside:avoid}.result-tile{box-shadow:none}.q-option{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brandline"><div class="brand"><div class="mark">29N</div><div><h1>COMPARADOR ELECTORAL</h1><small>PROGRAMAS · GENERALES 2026</small></div></div><span class="tag-top">Edición documental · 19 NOV 2026</span></div><div class="hero"><div class="eyebrow">Elecciones generales · 29 de noviembre de 2026</div><h2>Compara. Elige. Revisa tus elecciones.</h2><p>Contrasta los programas, marca la propuesta que prefieres en cada materia y consulta un resumen de tus elecciones. Sin recomendaciones de voto y con enlaces a las fuentes.</p></div></header>
+<nav class="tabs-wrap" aria-label="Secciones"><div class="tabs"><button class="tab active" data-view="comparar">Comparar</button><button class="tab" data-view="cuestionario">Cuestionario</button><button class="tab" data-view="resultado">Mi resultado <span id="choiceCounter" class="tabcount"></span></button><button class="tab" data-view="partido">Por partido</button><button class="tab" data-view="fuentes">Fuentes</button><button class="tab" data-view="metodo">Método</button><div class="right"><button class="headerbutton printbtn" id="printTop" title="Imprimir la vista actual">⎙ Imprimir</button><button class="headerbutton" id="csvTop" title="Exportar selección a CSV">⇩ CSV</button></div></div></nav>
+<main class="shell">
+<button class="mobilefilter-toggle screenonly" id="toggleFilters" aria-expanded="false" aria-controls="filters">☷ &nbsp; Filtros de partidos y materias <span>Mostrar ▾</span></button>
+<aside id="filters" class="sidebar screenonly" aria-label="Filtros"><section class="panel"><div class="panel-header"><h3>Buscar propuestas</h3><button class="inlineaction" id="clearSearch">Limpiar</button></div><label class="searchbox"><span class="searchico">⌕</span><span class="visually-hidden">Buscar texto</span><input type="search" placeholder="Ej.: alquiler, IRPF, 32 horas..." id="search" autocomplete="off"></label><div class="note-side">Busca en todos los temas y entre los partidos que hayas seleccionado.</div></section>
+<section class="panel"><div class="panel-header"><h3>Partidos <span class="textsub" id="partyCount">4/6</span></h3><button class="inlineaction" id="clearParties">Vaciar</button></div><div id="partiesPanel" class="partyoptions"></div><div class="quick"><button id="big4">PP · PSOE · VOX · FA</button><button id="allBasque">Euskadi</button><button id="allDoc">Con programa</button></div><div class="note-side">Hasta 6 partidos a la vez. Las selecciones guardadas para partidos que ocultes no se incluyen en el resultado del filtro actual.</div></section>
+<section class="panel"><div class="panel-header"><h3>Materias</h3><button class="inlineaction" id="allTopics">Todas</button></div><div id="topicsPanel" class="topiclist"></div><label class="tinyrow"><input type="checkbox" id="onlyWith"><span>Ocultar celdas sin resumen contrastado</span></label><label class="tinyrow"><input type="checkbox" id="onlyFull"><span>Solo programas completos de 2026</span></label></section></aside>
+<div class="content"><div id="appContent" aria-live="polite"></div><footer class="footer">Comparador 29N · R02 · Tus respuestas se almacenan solamente en tu navegador. No es una recomendación de voto. La ausencia de resumen no implica que el partido carezca de propuesta. · <span id="footerDate">19/11/2026</span></footer></div>
+</main>
+<script id="embeddedData" type="application/json">{
+  "title": "29N · Comparador de programas",
+  "date": "19/11/2026",
+  "election": "Elecciones generales del 29 de noviembre de 2026",
+  "topics": [
+    {
+      "id": "vivienda",
+      "name": "Vivienda",
+      "subtitle": "Alquiler, compra, parque público y suelo",
+      "icon": "house"
+    },
+    {
+      "id": "fiscalidad",
+      "name": "Impuestos y autónomos",
+      "subtitle": "IRPF, IVA, empresas y fiscalidad foral",
+      "icon": "wallet"
+    },
+    {
+      "id": "empleo",
+      "name": "Empleo y salarios",
+      "subtitle": "Jornada, salario, contratos y emprendimiento",
+      "icon": "briefcase"
+    },
+    {
+      "id": "sanidad",
+      "name": "Sanidad",
+      "subtitle": "Atención primaria, listas de espera y cobertura",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "educacion",
+      "name": "Educación",
+      "subtitle": "Escuelas, universidad, FP y lenguas",
+      "icon": "graduation-cap"
+    },
+    {
+      "id": "inmigracion",
+      "name": "Inmigración",
+      "subtitle": "Entrada, asilo, integración y fronteras",
+      "icon": "users"
+    },
+    {
+      "id": "pensiones",
+      "name": "Pensiones",
+      "subtitle": "Revalorización, mínimos y jubilación",
+      "icon": "landmark"
+    },
+    {
+      "id": "energia",
+      "name": "Energía y clima",
+      "subtitle": "Renovables, nuclear, industria y emisiones",
+      "icon": "zap"
+    },
+    {
+      "id": "territorio",
+      "name": "Modelo territorial",
+      "subtitle": "Autonomías, competencias y financiación",
+      "icon": "map"
+    },
+    {
+      "id": "instituciones",
+      "name": "Instituciones",
+      "subtitle": "Transparencia, justicia y anticorrupción",
+      "icon": "scale"
+    },
+    {
+      "id": "seguridad",
+      "name": "Seguridad",
+      "subtitle": "Seguridad ciudadana y sistema penal",
+      "icon": "shield"
+    },
+    {
+      "id": "igualdad",
+      "name": "Derechos e igualdad",
+      "subtitle": "Conciliación, igualdad y derechos civiles",
+      "icon": "hand-heart"
+    }
+  ],
+  "parties": [
+    {
+      "id": "PP",
+      "name": "Partido Popular",
+      "short": "PP",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "Programa electoral 2026 · La Reconstrucción Nacional",
+      "url": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-2026-RECONSTRUCCION-NACIONAL.pdf",
+      "desc": "Programa publicado el 10/11/2026. El PDF oficial es grande y puede tardar en abrir.",
+      "also": "https://www.pp.es/categoria/29n/",
+      "date": "10/11/2026",
+      "color": "#4561a6",
+      "positions": {
+        "vivienda": "Impulsar un millón de viviendas; nuevas reglas del suelo y licencias en tres meses; IVA del 4 % para la primera vivienda de menores de 40 años y avales para jóvenes.",
+        "fiscalidad": "Alivio fiscal a familias y jóvenes: primer año sin IRPF para jóvenes de 18 a 35 años y aplicación gradual durante los tres siguientes. Publica también propuestas de simplificación para autónomos.",
+        "empleo": "Reducir cargas administrativas, impulsar formación y facilitar la entrada de jóvenes al mercado laboral; plantea medidas fiscales ligadas al inicio de la vida profesional.",
+        "sanidad": "Incorporar al menos 4.500 médicos adicionales en Atención Primaria y abordar problemas de acceso a la asistencia.",
+        "educacion": "Defiende mayor coordinación de contenidos y evaluación educativa, incluida una prueba de acceso universitario común.",
+        "inmigracion": "Cupos anuales para inmigración laboral según empleo, sectores y capacidad de acogida; retornos coordinados y mayor control de fronteras.",
+        "pensiones": "Mantener la revalorización de las pensiones con el IPC y orientar reformas hacia la sostenibilidad financiera.",
+        "energia": "Mantener abiertas centrales nucleares si hay autorización técnica, acelerar infraestructuras eléctricas y combinar fuentes de generación.",
+        "territorio": "Defiende el marco constitucional y una mayor presencia y coordinación de la Administración General del Estado en el territorio.",
+        "instituciones": "Auditoría del gasto público en los cien primeros días y reducción de ministerios, cargos y organismos duplicados.",
+        "seguridad": "Juicios rápidos y medidas contra la multirreincidencia; refuerzo de la actuación policial y judicial.",
+        "igualdad": "Deducción familiar actualizada y ayudas a jóvenes y familias; medidas fiscales para crianza y emancipación."
+      }
+    },
+    {
+      "id": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "short": "PSOE",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "La fuerza de seguir avanzando · Programa 29N",
+      "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf",
+      "desc": "Documento íntegro de 2026, con medidas organizadas por grandes áreas de gobierno.",
+      "also": "",
+      "date": "15/11/2026",
+      "color": "#c75054",
+      "positions": {
+        "vivienda": "Ampliar el parque público de alquiler asequible con protección permanente; consolidar Casa 47, apoyar la industrialización y mantener instrumentos de regulación del alquiler.",
+        "fiscalidad": "Mayor tributación de rentas altas del capital y grandes patrimonios; medidas fiscales sobre grandes empresas y lucha contra el fraude.",
+        "empleo": "Reducir la jornada legal a 37,5 horas sin reducción de sueldo; seguir desarrollando negociación y derechos laborales.",
+        "sanidad": "Reforzar la atención primaria y psicológica de la sanidad pública; propuesta de primera cita de atención psicológica en un máximo de 30 días.",
+        "educacion": "Extender la gratuidad educativa y reforzar las etapas públicas y la igualdad de oportunidades.",
+        "inmigracion": "Ampliar vías de migración regular, contratación en origen e integración; mantener el sistema de asilo y acogida.",
+        "pensiones": "Defender la revalorización con el IPC y el blindaje del sistema público de pensiones.",
+        "energia": "Desplegar renovables, redes y almacenamiento, junto a medidas de adaptación climática y transición industrial.",
+        "territorio": "Desarrollar el modelo autonómico con cooperación institucional y reconocimiento de singularidades y lenguas propias.",
+        "instituciones": "Reformas de transparencia, administración pública y calidad democrática recogidas en el programa.",
+        "seguridad": "Políticas de prevención y seguridad pública combinadas con protección de los derechos y coordinación institucional.",
+        "igualdad": "Políticas de igualdad de género, conciliación, derechos LGTBI y protección frente a la violencia machista."
+      }
+    },
+    {
+      "id": "VOX",
+      "name": "Vox",
+      "short": "VOX",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "Programa electoral de VOX para las generales del 29N",
+      "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf",
+      "desc": "El partido enlaza el programa íntegro desde su web; el PDF de gran tamaño puede dar problemas en algunos visores.",
+      "also": "https://www.voxespana.es/programa",
+      "date": "12/11/2026",
+      "color": "#4d9968",
+      "positions": {
+        "vivienda": "Aumentar suelo y oferta de vivienda; derogar la Ley de Vivienda; reducir tributación de la primera vivienda y endurecer el desalojo de ocupaciones ilegales.",
+        "fiscalidad": "Rebajar IRPF, IVA y Sociedades; propuesta de cuota cero para autónomos que ingresen menos del SMI y simplificación burocrática.",
+        "empleo": "Reducir costes regulatorios para empresas y revisar legislación laboral aprobada durante el Gobierno anterior.",
+        "sanidad": "Tarjeta sanitaria de cobertura nacional y planes para reducir listas de espera; plantea restricciones al acceso no urgente de personas en situación irregular.",
+        "educacion": "Mayor homogeneidad curricular y de evaluación entre comunidades autónomas, libre elección de centro y modificación de la LOMLOE.",
+        "inmigracion": "Endurecer el control migratorio, priorizar expulsiones de personas en situación irregular y modificar requisitos de nacionalidad y determinadas ayudas.",
+        "pensiones": "Defiende proteger las pensiones y apoyar a las familias; el desarrollo de una reforma integral debe contrastarse en el programa.",
+        "energia": "Revisar el calendario de cierre de centrales nucleares y cuestionar determinadas reglas del Pacto Verde Europeo.",
+        "territorio": "Mayor uniformidad normativa en competencias clave y defensa de la unidad nacional.",
+        "instituciones": "Reducción de gasto político y estructuras administrativas y cambios en el modelo de organización del Estado.",
+        "seguridad": "Endurecer penas contra delincuencia reincidente y ocupación ilegal; mayor dotación y capacidad policial.",
+        "igualdad": "Defiende modificaciones de las leyes vigentes de género, diversidad y educación; remite a un modelo centrado en familia e igualdad ante la ley."
+      }
+    },
+    {
+      "id": "SALF",
+      "name": "Se Acabó La Fiesta",
+      "short": "SALF",
+      "scope": "Estatal",
+      "status": "completo_acceso",
+      "source": "Contrato electoral 29N · 119 medidas",
+      "url": "https://www.seacabolafiesta.com/SALF_Contrato_Electoral_29N.pdf",
+      "desc": "El texto está disponible en la web oficial, pero el PDF de 19 MB no se pudo descargar íntegramente en la herramienta de consulta.",
+      "also": "https://www.seacabolafiesta.com/29n",
+      "date": "10/11/2026",
+      "color": "#b39b60",
+      "positions": {
+        "vivienda": "Propuesta de primera vivienda con ITP y AJD al 0 %, devolución de IVA reducido y suelo público sin coste; desalojo de ocupación ilegal en 48 horas.",
+        "fiscalidad": "Mínimo exento de IRPF que alcanzaría 35.000 € en 2030; eliminación de la cuota de autónomos e IVA de caja.",
+        "empleo": "Contrato único indefinido con indemnización creciente de 12 a 33 días y cuenta individual; objetivo declarado de reducir la cuña fiscal.",
+        "sanidad": "Límites prometidos de 60 días para operaciones, 30 para especialistas y 7 para pruebas prioritarias; alternativa asistencial si se superan.",
+        "educacion": "Ley educativa de estabilidad a veinte años, contenidos comunes, selectividad única y financiación vinculada a elección de centro.",
+        "inmigracion": "Ejecutar órdenes de expulsión en plazos acelerados, revisar regularizaciones masivas y condicionar acuerdos a readmisiones.",
+        "pensiones": "Revalorización con el IPC; modelo mixto con ahorro individual obligatorio del 2 % del salario para menores de 45 años y jubilación sin penalización con 40 años cotizados.",
+        "energia": "Plantea rebajas tributarias sobre la electricidad y medidas de reducción de costes de la energía.",
+        "instituciones": "Imprescriptibilidad de delitos de corrupción, devolución económica agravada y publicidad de gastos públicos superiores a 1.000 €.",
+        "seguridad": "Cumplimiento íntegro de penas para determinados delitos graves, medidas penitenciarias y contra reincidencia.",
+        "territorio": "Plantea referéndum sobre renegociación de relaciones con la UE y posible consulta posterior si no hay acuerdo."
+      }
+    },
+    {
+      "id": "FA",
+      "name": "Frente Amplio (Sumar, IU y aliados)",
+      "short": "FA",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "Un programa como una casa · Programa 29N (151 páginas)",
+      "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf",
+      "desc": "Programa completo de 2026, con dieciocho bloques temáticos.",
+      "also": "",
+      "date": "16/11/2026",
+      "color": "#bb599b",
+      "positions": {
+        "vivienda": "Invertir el 1 % del PIB en un parque público de vivienda, limitar la especulación y precios de alquiler y reforzar los derechos de las personas arrendatarias.",
+        "fiscalidad": "Reforma fiscal para aumentar la contribución efectiva de grandes empresas, grandes patrimonios y rentas del capital; medidas contra fraude.",
+        "empleo": "Transición progresiva hacia la jornada de 32 horas, con reducción inicial a 37,5 horas; salario mínimo relacionado con el salario medio.",
+        "sanidad": "Reforzar la sanidad pública y ampliar la cobertura de prestaciones bucodentales, salud visual y auditiva.",
+        "educacion": "Incrementar inversión educativa pública, ampliar recursos y fortalecer atención a la diversidad.",
+        "inmigracion": "Defender vías legales de migración, regularización y ampliación de derechos de acogida y asilo.",
+        "pensiones": "Reforzar el sistema público de reparto y defender la actualización y poder adquisitivo de las prestaciones.",
+        "energia": "Acelerar transición renovable, reforzar el papel público y cambiar reglas del mercado eléctrico y sus precios.",
+        "territorio": "Defiende un modelo territorial plurinacional con nuevas fórmulas de cooperación y financiación.",
+        "instituciones": "Propone medidas de transparencia y lucha contra fraude y corrupción, así como reformas de instituciones.",
+        "seguridad": "Prevención, derechos sociales y acceso a justicia; propone reformas de seguridad desde enfoque de garantías.",
+        "igualdad": "Políticas feministas, derechos LGTBI, atención a dependencia y cuidados con mayor cobertura pública."
+      }
+    },
+    {
+      "id": "PNV",
+      "name": "EAJ-PNV",
+      "short": "PNV",
+      "scope": "Euskadi",
+      "status": "completo",
+      "source": "Programa elecciones generales 2026 · Defendemos Euskadi",
+      "url": "https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n",
+      "desc": "Programa oficial bilingüe de 43 páginas con propuestas específicamente dirigidas a Euskadi.",
+      "also": "",
+      "date": "09/11/2026",
+      "color": "#8a997b",
+      "positions": {
+        "vivienda": "Aumentar oferta y vivienda asequible, rehabilitar inmuebles vacíos y ordenar alquiler turístico y de temporada.",
+        "fiscalidad": "Defender la capacidad fiscal de las Haciendas Forales y una política de tributación compatible con inversión, competitividad y servicios públicos.",
+        "empleo": "Defender un salario mínimo propio negociado en Euskadi y convenios vascos cuando resulten más favorables.",
+        "sanidad": "Reforzar Osakidetza, ampliar recursos de formación sanitaria y desarrollar competencias propias.",
+        "educacion": "Defensa del sistema educativo vasco, la formación profesional, las lenguas y las competencias educativas.",
+        "inmigracion": "Reclamar capacidad de gestión migratoria desde Euskadi, integración laboral y lingüística, y un enfoque de derechos y responsabilidades.",
+        "pensiones": "Revalorización con IPC, mejoras de mínimas y eliminación de coeficientes reductores de jubilación anticipada con largas cotizaciones.",
+        "energia": "Redes e infraestructuras eléctricas suficientes para industria y hogares; transición verde compatible con actividad industrial.",
+        "territorio": "Cumplimiento de transferencias, protección del Concierto Económico y negociación de nuevo pacto político de autogobierno.",
+        "instituciones": "Una justicia más cercana y acuerdos institucionales con capacidad de decisión desde Euskadi.",
+        "seguridad": "Ampliar las capacidades de la Ertzaintza y mejorar la seguridad de barrios y ciudades.",
+        "igualdad": "Impulsar igualdad y prevención de violencia machista, derechos LGTBI y protección de infancia y dependencia."
+      }
+    },
+    {
+      "id": "BILDU",
+      "name": "EH Bildu",
+      "short": "EH Bildu",
+      "scope": "Euskadi / Navarra",
+      "status": "completo",
+      "source": "Posible Egin! · Garantía y derechos",
+      "url": "https://ehbildu.eus/media/dokumentuak/posibleegin-programa-cas.pdf",
+      "desc": "Programa oficial de 30 páginas publicado el 16/11/2026.",
+      "also": "",
+      "date": "16/11/2026",
+      "color": "#7f6baf",
+      "positions": {
+        "vivienda": "Prórroga automática de alquileres, topes a incrementos y límites a compras especulativas de grandes tenedores.",
+        "fiscalidad": "Mayores impuestos a grandes patrimonios, banca y energéticas, con defensa de gestión tributaria foral.",
+        "empleo": "Reducción gradual hacia las 32 horas semanales, salario mínimo propio vasco y cambios en indemnizaciones por despido.",
+        "sanidad": "Fortalecer el sistema público y el acceso universal, además de defender competencias sanitarias propias.",
+        "educacion": "Promover educación pública, derechos lingüísticos y capacidad de decisión educativa en Euskadi.",
+        "inmigracion": "Derechos de acogida y acceso a servicios; mayor capacidad de gestión institucional vasca de las políticas migratorias.",
+        "pensiones": "Proteger la actualización con IPC, aumentar pensiones mínimas y oponerse a elevar la edad de jubilación.",
+        "energia": "Fomentar descarbonización, soberanía energética y una transición ecosocial asociada a política industrial.",
+        "territorio": "Reconocimiento nacional y derecho a decidir; profundizar en el autogobierno.",
+        "instituciones": "Defensa de libertades públicas y medidas de calidad institucional y derechos humanos.",
+        "seguridad": "Enfoque de convivencia, garantías y derechos en las políticas de seguridad.",
+        "igualdad": "Refuerzo de cuidados, derechos de infancia, igualdad y servicios públicos de protección social."
+      }
+    },
+    {
+      "id": "Podemos",
+      "name": "Podemos",
+      "short": "Podemos",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "Así de básico: paz, casa y trabajo · Programa electoral",
+      "url": "https://podemos.info/wp-content/uploads/2026/11/29N-programa-Podemos.-Paz-casa-y-trabajo.pdf",
+      "desc": "Documento completo de 2026 disponible desde hoy en el dominio oficial del partido.",
+      "also": "",
+      "date": "17/11/2026",
+      "color": "#8566b7",
+      "positions": {
+        "vivienda": "Aumentar protección del alquiler, intervenir contra compras especulativas y ampliar el parque público de vivienda.",
+        "fiscalidad": "Aumentar la contribución de grandes rentas y patrimonios y actuar sobre beneficios extraordinarios y desigualdad de ingresos.",
+        "empleo": "Reducir el tiempo de trabajo sin pérdida de salario y defender condiciones laborales más protectoras.",
+        "sanidad": "Reforzar sanidad pública, atención primaria y prestación de servicios para reducir desigualdades.",
+        "educacion": "Más recursos para educación pública, becas y acceso en igualdad de condiciones.",
+        "inmigracion": "Defensa de derechos de las personas migrantes, regularización y vías legales.",
+        "pensiones": "Defensa de pensiones públicas y de su poder adquisitivo.",
+        "energia": "Medidas para reducir precios básicos, intervención en mercados esenciales y transición ecológica.",
+        "territorio": "Defiende una España republicana plurinacional, como apartado explícito de su programa.",
+        "instituciones": "Propone cambios institucionales y mayor control público de determinadas decisiones económicas.",
+        "igualdad": "Derechos feministas y LGTBI, conciliación y sistema público de cuidados."
+      }
+    },
+    {
+      "id": "ERC",
+      "name": "Esquerra Republicana de Catalunya",
+      "short": "ERC",
+      "scope": "Cataluña",
+      "status": "acceso_restringido",
+      "source": "Programa electoral Eleccions al Congrés 2026",
+      "url": "https://esquerrarepublicana.cat/documents/e2026-programa.pdf",
+      "desc": "La URL oficial existe, pero el acceso directo devuelve HTTP 403. Por prudencia no se atribuyen medidas concretas no contrastadas aquí.",
+      "also": "https://www.esquerra.cat/",
+      "date": "05/11/2026",
+      "color": "#c59850",
+      "positions": {}
+    },
+    {
+      "id": "Junts",
+      "name": "Junts per Catalunya",
+      "short": "Junts",
+      "scope": "Cataluña",
+      "status": "completo",
+      "source": "Programa electoral 29N de Junts per Catalunya (PDF, 90 páginas)",
+      "url": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+      "desc": "Programa completo para las elecciones generales del 29 de noviembre de 2026. Resumen editorial de medidas tomadas de su PDF oficial.",
+      "also": "",
+      "date": "18/11/2026",
+      "color": "#63a9ad",
+      "positions": {
+        "vivienda": "Aumentar oferta de vivienda pública y privada mediante suelo y rehabilitación; transferir vivienda y suelo estatales situados en Cataluña. Recuperar deducciones de IRPF del 15 % por alquiler, hipoteca y ahorro para primera vivienda; proponer IVA del 5 % para determinadas viviendas habituales.",
+        "fiscalidad": "Reclamar un concierto económico catalán con recaudación tributaria propia. Deflactar el IRPF con la inflación y reducir cargas fiscales de acceso a primera vivienda y en algunos supuestos para jóvenes y empresas.",
+        "empleo": "Defender competencias catalanas en políticas laborales y vincular formación y empleo al tejido productivo; en el balance de la legislatura, expresa oposición a imponer por ley la jornada de 37,5 horas.",
+        "sanidad": "Defender el sistema sanitario público, universal y de calidad de Cataluña; exigir financiación suficiente, respeto a las competencias catalanas e impulsar investigación sanitaria.",
+        "educacion": "Reforzar el modelo educativo catalán —centros públicos y concertados de finalidad social—, exigir financiación para alcanzar el 6 % del PIB y promover la gratuidad de enseñanza postobligatoria entre 16 y 18 años.",
+        "inmigracion": "Reclamar plenas competencias de la Generalitat para entradas, permisos, empleo, sanciones y retornos; planificar flujos según necesidades del territorio y potenciar la integración mediante la lengua catalana.",
+        "pensiones": "Garantizar el sistema público y actualizar pensiones con referencia al IPC catalán; proponer mejoras de mínimas y viudedad hasta equipararlas a un salario mínimo catalán de 1.400 € mensuales en 14 pagas.",
+        "energia": "Impulsar renovables, autoconsumo y redes energéticas bajo gestión adaptada a Cataluña. Propone ampliar el radio máximo de autoconsumo compartido de 5 a 100 km y mejorar conexión de proyectos.",
+        "territorio": "Aumentar el autogobierno catalán, reclamar concierto económico y nuevas competencias fiscales, migratorias, de transporte e infraestructuras; defender el reconocimiento nacional y la capacidad de decisión de Cataluña.",
+        "instituciones": "Reformar la gestión administrativa y regular grupos de interés con obligaciones de transparencia reforzadas para lobistas profesionales y grandes consultoras.",
+        "seguridad": "Reclamar competencias para los Mossos d’Esquadra en puertos y aeropuertos, reforzar la seguridad municipal e impulsar medidas legislativas frente a la multirreincidencia.",
+        "igualdad": "Proteger derechos LGTBI+, de las personas con discapacidad y de las familias; reforzar financiación de la dependencia y la atención a colectivos vulnerables."
+      }
+    },
+    {
+      "id": "Compromis",
+      "name": "Compromís–Front Valencià",
+      "short": "Compromís",
+      "scope": "Comunitat Valenciana",
+      "status": "completo",
+      "source": "Programa electoral 29N · Compromís–Front Valencià",
+      "url": "https://frontvalencia.org/programa-compromis-front-valencia.pdf",
+      "desc": "Programa oficial de 2026 en valenciano; el enlace al PDF puede fallar en visores y se facilita la página de campaña.",
+      "also": "https://frontvalencia.org/",
+      "date": "13/11/2026",
+      "color": "#ba9b52",
+      "positions": {
+        "vivienda": "Prohibir compras por determinados fondos especulativos, alquiler indefinido como régimen ordinario y dedicar el 1 % del PIB a vivienda pública.",
+        "fiscalidad": "Reformas de fiscalidad y nuevas medidas sobre vivienda y grandes tenedores; defensa de mayor financiación autonómica.",
+        "empleo": "Reducción de jornada, mejora salarial y medidas para personas autónomas y economía productiva.",
+        "sanidad": "Reforzar la sanidad y salud pública, con servicios y recursos orientados al territorio valenciano.",
+        "educacion": "Defender escuela pública, universidades y derechos lingüísticos en la Comunitat Valenciana.",
+        "pensiones": "Blindar pensiones y reforzar protección de personas mayores.",
+        "energia": "Asegurar que la transición energética beneficie a la ciudadanía; derecho de acceso a agua y energía.",
+        "territorio": "Reforma del sistema de financiación autonómica, condonación de deuda histórica e inversiones territorializadas.",
+        "instituciones": "Compromisos de transparencia, anticorrupción y mejora de la administración pública.",
+        "igualdad": "Derechos sexuales y reproductivos, protección frente a violencia machista y derechos LGTBI."
+      }
+    },
+    {
+      "id": "UPNPP",
+      "name": "UPN–PP (coalición Navarra)",
+      "short": "UPN–PP",
+      "scope": "Navarra",
+      "status": "parcial",
+      "source": "Acuerdo de coalición y compromisos electorales",
+      "url": "https://upn-pp.es/",
+      "desc": "Programa propio exhaustivo no verificado; se muestran solo compromisos del acuerdo oficial.",
+      "also": "https://upn-pp.es/?p=1",
+      "date": "10/2026",
+      "color": "#778a9a",
+      "positions": {
+        "territorio": "Defender el Régimen Foral y Convenio Económico de Navarra, así como el Amejoramiento del Fuero; proponen eliminar la disposición transitoria cuarta constitucional si se reforma la Constitución.",
+        "energia": "Reclamar refuerzo de la red eléctrica de Navarra para apoyar su actividad económica e industrial.",
+        "empleo": "Compromisos para ejecutar infraestructuras estratégicas: tren de alta velocidad, canal de Navarra y conexiones logísticas."
+      }
+    },
+    {
+      "id": "Geroa",
+      "name": "Geroa Bai",
+      "short": "Geroa Bai",
+      "scope": "Navarra",
+      "status": "bases",
+      "source": "Bases políticas · Elecciones Generales 29N 2026 (14 páginas)",
+      "url": "https://geroabai.eus/files/2026/11/bases-politicas-29n-1.pdf",
+      "desc": "El documento se presenta como bases políticas, no como catálogo sectorial completo.",
+      "also": "",
+      "date": "12/11/2026",
+      "color": "#719682",
+      "positions": {
+        "territorio": "Defensa de Navarra como sujeto político y de su régimen foral y capacidad de decisión.",
+        "instituciones": "Reforzar el Estado de bienestar, la convivencia plural y mecanismos democráticos.",
+        "igualdad": "Defensa de la pluralidad, servicios públicos y cohesión social como ejes de las bases políticas."
+      }
+    },
+    {
+      "id": "PACMA",
+      "name": "Partido Animalista PACMA",
+      "short": "PACMA",
+      "scope": "Estatal",
+      "status": "completo",
+      "source": "Programa electoral 29N26 · PACMA (82 páginas)",
+      "url": "https://pacma.es/wp-content/uploads/2026/11/PE_GENERALES_29N26.pdf",
+      "desc": "Documento completo de 2026; especial desarrollo de protección animal, biodiversidad y bienestar.",
+      "also": "",
+      "date": "12/11/2026",
+      "color": "#87a174",
+      "positions": {
+        "energia": "Protección ambiental y biodiversidad; medidas climáticas y de cuidado del territorio.",
+        "igualdad": "Mayor protección y bienestar animal, ampliación de la ley, fin de espectáculos con animales y lucha contra el abandono.",
+        "instituciones": "Propone crear una dirección general de bienestar y protección de los animales.",
+        "educacion": "Educación y sensibilización en respeto animal y sostenibilidad.",
+        "territorio": "Medidas de protección de ecosistemas, fauna salvaje y reservas naturales."
+      }
+    },
+    {
+      "id": "BNG",
+      "name": "Bloque Nacionalista Galego",
+      "short": "BNG",
+      "scope": "Galicia",
+      "status": "completo",
+      "source": "Programa electoral Xerais 29N · BNG",
+      "url": "https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-programa-electoral.pdf",
+      "desc": "Programa oficial gallego específico de noviembre de 2026.",
+      "also": "https://xerais2026.bng.gal/ideas/",
+      "date": "11/11/2026",
+      "color": "#5b99b6",
+      "positions": {
+        "vivienda": "Defender la vivienda asequible, regulación de usos turísticos y medidas contra la especulación inmobiliaria en Galicia.",
+        "empleo": "Mejores salarios, pensiones y derechos laborales para lograr una vida digna.",
+        "sanidad": "Reforzar la sanidad pública y los servicios públicos gallegos.",
+        "educacion": "Defender educación pública, acceso en igualdad y la lengua gallega.",
+        "energia": "Transición energética y protección ambiental con gestión de los recursos al servicio de Galicia.",
+        "territorio": "Más autogobierno, inversiones e infraestructuras estatales para Galicia y defensa de su lengua y cultura."
+      }
+    },
+    {
+      "id": "CC",
+      "name": "Coalición Canaria–Primero Canarias",
+      "short": "CC",
+      "scope": "Canarias",
+      "status": "completo",
+      "source": "Defiende Canarias · Programa electoral 29N",
+      "url": "https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf",
+      "desc": "Programa oficial: diez grandes causas y cien medidas.",
+      "also": "https://coalicioncanaria.org/cc-y-primero-canarias-presentan-diez-grandes-causas-y-cien-medidas-para-defender-canarias-en-madrid/",
+      "date": "09/11/2026",
+      "color": "#a48c68",
+      "positions": {
+        "vivienda": "Fondo estatal plurianual de ocho años para cofinanciar vivienda pública y asequible en Canarias; combatir las dificultades de acceso y permanencia.",
+        "sanidad": "Financiación de sanidad y atención especializada ajustada a insularidad y población.",
+        "educacion": "Recuperar inversión estatal en infraestructuras educativas y atención a nuevas necesidades de los centros.",
+        "inmigracion": "Reclamar recursos estatales permanentes, coordinación y atención especializada a menores migrantes en Canarias.",
+        "pensiones": "Hacer compatibles complementos autonómicos con pensiones no contributivas, sin pérdida de prestaciones.",
+        "territorio": "Defender singularidades canarias, financiación, transporte, autogobierno y reconocimiento de costes de insularidad.",
+        "igualdad": "Protección de infancia y financiación suficiente para combatir la violencia de género y atender a las víctimas."
+      }
+    }
+  ]
+}</script>
+<script>
+(()=>{
+'use strict';
+const DATA=JSON.parse(document.getElementById('embeddedData').textContent);
+const parties=DATA.parties,topics=DATA.topics;
+const byId=Object.fromEntries(parties.map(p=>[p.id,p]));
+const TOP=Object.fromEntries(topics.map(t=>[t.id,t]));
+const allowedFull=new Set(['completo','completo_acceso']);
+const statusNames={completo:'Programa 2026',completo_acceso:'Programa · PDF pesado',acceso_restringido:'Acceso restringido',parcial:'Propuestas parciales',bases:'Bases políticas'};
+const statusClass=s=>allowedFull.has(s)?'ok':s==='acceso_restringido'?'err':'warn';
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=s=>escape(s).replace(/\n/g,'<br>');
+const storeKey='compara_29n26_v1';
+let state={selected:['PP','PSOE','VOX','FA'],topics:topics.map(t=>t.id),q:'',view:'comparar',layout:'cards',party:'PP',onlyWith:false,onlyFull:false,answers:{},wizardIndex:0,confirmReset:false};
+try{let s=JSON.parse(localStorage.getItem(storeKey)||'null');if(s){state={...state,...s};state.selected=(state.selected||[]).filter(x=>byId[x]).slice(0,6);state.topics=(state.topics||[]).filter(x=>TOP[x]);if(!byId[state.party])state.party='PP';state.answers=Object.fromEntries(Object.entries(state.answers||{}).filter(([t,p])=>TOP[t]&&(byId[p]||p==='none')));state.wizardIndex=Number.isInteger(state.wizardIndex)?state.wizardIndex:0;state.confirmReset=false}}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}};
+const nl=(s)=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const currentParties=()=>state.selected.map(x=>byId[x]).filter(p=>p&&(!state.onlyFull||allowedFull.has(p.status)));
+const allTopics=()=>topics.filter(t=>state.topics.includes(t.id));
+const match=(p,t)=>{let s=p.positions[t.id]||'';return !state.q||nl([p.name,p.short,t.name,t.subtitle,s].join(' ')).includes(nl(state.q))};
+const itemShown=(p,t)=>!!(p.positions[t.id]||!state.onlyWith)&&match(p,t);
+const statusBadge=p=>`<span class="mini-status ${statusClass(p.status)}">${statusNames[p.status]}</span>`;
+const partyLabel=p=>`<span class="dot" style="background:${escape(p.color)}"></span><span>${escape(p.short)}</span>`;
+const source=(p,label='Ver fuente oficial')=>`<a class="sourcelink" target="_blank" rel="noopener noreferrer" href="${escape(p.url)}">${escape(label)} ↗</a>`;
+const empty=(heading,detail)=>`<div class="empty"><strong>${heading}</strong>${detail}</div>`;
+function renderSidebar(){
+ $('partyCount').textContent=`${state.selected.length}/6`;
+ $('partiesPanel').innerHTML=parties.map(p=>`<label class="partycheck ${state.selected.includes(p.id)?'on':''}" title="${escape(p.name)}"><input type="checkbox" data-party="${p.id}" ${state.selected.includes(p.id)?'checked':''} ${state.selected.length>=6&&!state.selected.includes(p.id)?'disabled':''}><span class="pname">${escape(p.short)}</span></label>`).join('');
+ $('topicsPanel').innerHTML=topics.map(t=>`<button class="topicbtn ${state.topics.includes(t.id)?'on':''}" data-topic="${t.id}" title="${escape(t.subtitle)}"><span class="ttext">${escape(t.name)}</span><span class="check">${state.topics.includes(t.id)?'✓':''}</span></button>`).join('');
+ $('search').value=state.q;$('onlyWith').checked=state.onlyWith;$('onlyFull').checked=state.onlyFull;
+ document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('active',el.dataset.view===state.view));const count=$('choiceCounter');if(count)count.textContent=Object.values(state.answers).filter(x=>x&&x!=='none').length||'';
+}
+const titleBlock=(title,description)=>`<div class="section-title"><div><h2>${title}</h2><p>${description}</p></div></div>`;
+function stats(ps,tt){let records=tt.reduce((n,t)=>n+ps.filter(p=>p.positions[t.id]&&match(p,t)).length,0);return `<div class="stats"><div class="stat"><div class="n">${ps.length}</div><div class="label">Partidos en comparación</div></div><div class="stat"><div class="n">${tt.length}</div><div class="label">Materias activas</div></div><div class="stat"><div class="n">${records}</div><div class="label">Resúmenes disponibles</div></div></div>`;}
+function pickControl(p,t){if(!p.positions[t.id]||!match(p,t))return '';const yes=state.answers[t.id]===p.id;return `<label class="vote-selector ${yes?'checked':''}"><input type="checkbox" data-pick="${escape(t.id)}" data-pickparty="${escape(p.id)}" ${yes?'checked':''} aria-label="${yes?'Retirar elección':'Elegir'}: ${escape(p.name)} en ${escape(t.name)}"><span>${yes?'✓ Propuesta elegida':'Elegir esta propuesta'}</span></label>`;}
+function noneControl(t){const yes=state.answers[t.id]==='none';return `<button class="choose-none ${yes?'on':''}" data-none="${escape(t.id)}">${yes?'✓ Ninguna / sin preferencia':'Ninguna / sin preferencia'}</button>`;}
+function compareCard(p,t){const has=p.positions[t.id]&&match(p,t);return `<article class="comparisoncard ${state.answers[t.id]===p.id?'chosen':''}"><div class="partyline"><div class="pl-left">${partyLabel(p)}</div>${statusBadge(p)}</div><p class="position ${!has?'missing':''}">${has?escape(p.positions[t.id]):'Sin resumen contrastado en esta edición para este asunto.'}</p>${source(p)}${has?pickControl(p,t):''}</article>`;}
+function compare(){let ps=currentParties(), tt=allTopics();let ftt=tt.filter(t=>ps.some(p=>itemShown(p,t)));if(!ps.length)return titleBlock('Comparar propuestas','Selecciona los partidos que quieras contrastar.')+empty('No hay partidos seleccionados','Marca al menos una formación en el panel de filtros.');
+const filters=`<div class="toolbar"><div class="pills">${ps.map(p=>`<span class="pill">${escape(p.short)}</span>`).join('')}</div><div class="seg"><button data-layout="cards" class="${state.layout==='cards'?'on':''}">Tarjetas</button><button data-layout="table" class="${state.layout==='table'?'on':''}">Tabla</button></div></div>`;
+let body='';if(!ftt.length)body=empty('Sin coincidencias','Prueba con otra búsqueda o con más materias.');
+else if(state.layout==='cards')body=ftt.map((t,i)=>{let pcs=ps.filter(p=>itemShown(p,t));if(!pcs.length)return '';return `<section class="sheet"><div class="sheet-head"><span class="num">${String(i+1).padStart(2,'0')}</span><div><h3>${escape(t.name)}</h3><p>${escape(t.subtitle)}</p></div></div><div class="comparegrid" style="grid-template-columns:repeat(${Math.min(pcs.length,4)},minmax(0,1fr))">${pcs.map(p=>compareCard(p,t)).join('')}</div><div class="answerfoot"><span>Elige una propuesta por materia; puedes cambiarla cuando quieras.</span>${noneControl(t)}</div></section>`}).join('');
+else body=`<div class="table-scroll"><table class="tbl"><thead><tr><th class="topiccol">Materia</th>${ps.map(p=>`<th><div class="partyrow">${partyLabel(p)}</div><span class="tagline">${escape(statusNames[p.status])}</span></th>`).join('')}</tr></thead><tbody>${ftt.map(t=>`<tr><td class="topiccol"><div class="topicname">${escape(t.name)}</div><div class="topicdetail">${escape(t.subtitle)}</div><div style="margin-top:10px">${noneControl(t)}</div></td>${ps.map(p=>{let s=p.positions[t.id];return `<td class="${state.answers[t.id]===p.id?'chosen':''}">${s&&match(p,t)?escape(s):'<span class="missing">Sin resumen contrastado</span>'}<span class="tdsource">${source(p,'Fuente')}</span>${s&&match(p,t)?pickControl(p,t):''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+return titleBlock('Comparar por asunto','Contrasta los compromisos electorales expresados en documentos oficiales de 2026.')+stats(ps,ftt)+`<div class="callout"><b>Cómo leer las fichas.</b> Cada texto es una síntesis informativa, no una cita literal. Los enlaces llevan a la publicación del partido. La documentación parcial o con acceso restringido está diferenciada. La falta de resumen no significa que no exista propuesta.</div>`+filters+body+`<div class="answers-cta"><div><strong>¿Has terminado de comparar?</strong><p>Revisa las materias que has marcado y consulta el resumen por partido.</p></div><button class="btn primary" data-view="resultado">Ver mis elecciones →</button></div>`;}
+// R02: cuestionario guiado y recuento descriptivo de elecciones expresas.
+function eligibleTopics(){const pp=currentParties();return allTopics().filter(t=>pp.some(p=>p.positions[t.id]&&match(p,t)));}
+function answeredHere(t){const ps=currentParties();const a=state.answers[t.id];return a==='none'||!!(a&&ps.some(p=>p.id===a&&p.positions[t.id]&&match(p,t)));}
+function choiceTotals(){const tt=eligibleTopics(),pp=currentParties();const counts=Object.fromEntries(pp.map(p=>[p.id,0]));let chosen=0,none=0,blank=0;for(const t of tt){const a=state.answers[t.id];if(a==='none'){none++;continue;}if(a&&Object.prototype.hasOwnProperty.call(counts,a)&&byId[a].positions[t.id]&&match(byId[a],t)){counts[a]++;chosen++;}else blank++;}const outside=Object.entries(state.answers).filter(([k,p])=>p&&p!=='none'&&!tt.some(t=>t.id===k&&pp.some(x=>x.id===p&&x.positions[t.id]&&match(x,t)))).length;return {tt,pp,counts,chosen,none,blank,outside};}
+function quiz(){const tt=eligibleTopics(),ps=currentParties();if(!ps.length)return titleBlock('Cuestionario de preferencias','Selecciona primero los partidos que deseas comparar.')+empty('Sin formaciones seleccionadas','Abre los filtros y marca hasta seis partidos.');if(!tt.length)return titleBlock('Cuestionario de preferencias','No hay materias con propuestas visibles.')+empty('Sin propuestas disponibles','Cambia los filtros de materias o limpia la búsqueda.');state.wizardIndex=Math.min(Math.max(0,state.wizardIndex),tt.length-1);const i=state.wizardIndex,t=tt[i],pcs=ps.filter(p=>p.positions[t.id]&&match(p,t)),done=tt.filter(answeredHere).length,percent=Math.round(done*100/tt.length);return titleBlock('Cuestionario de preferencias','En cada materia, selecciona una propuesta de los partidos filtrados. No hay respuestas correctas.')+`<div class="sheet question-card"><div class="q-top"><span>${done} de ${tt.length} materias respondidas</span><span>${percent}% completado</span></div><div class="q-meter" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${tt.length}"><span style="width:${percent}%"></span></div><div class="q-dots">${tt.map((topic,k)=>`<button class="q-dot ${answeredHere(topic)?'done':''} ${k===i?'current':''}" data-qjump="${k}" title="${escape(topic.name)}" aria-label="Ir a ${escape(topic.name)}"></button>`).join('')}</div><div class="textsub">MATERIA ${i+1} DE ${tt.length}</div><h3>${escape(t.name)}</h3><p class="q-sub">${escape(t.subtitle)} · ${pcs.length} propuestas disponibles</p><div class="q-options">${pcs.map(p=>`<article class="q-option ${state.answers[t.id]===p.id?'chosen':''}"><div class="partyline"><div class="pl-left">${partyLabel(p)}</div>${statusBadge(p)}</div><p class="position">${escape(p.positions[t.id])}</p><div>${source(p,'Fuente electoral')}</div>${pickControl(p,t)}</article>`).join('')}</div><div class="q-controls"><button class="btn" data-qprev ${i===0?'disabled':''}>← Anterior</button><div class="right-controls">${noneControl(t)}<button class="btn primary" data-qnext>${i===tt.length-1?'Ver resultado →':'Siguiente →'}</button></div></div><div class="q-note">Las respuestas quedan guardadas solo en este navegador. «Ninguna / sin preferencia» cuenta como materia revisada, no como elección de un partido.</div></div>`+`<div class="answers-cta"><div><strong>Puedes revisar tus elecciones en cualquier momento.</strong><p>El resumen es un recuento de marcas, no una recomendación ni una medición objetiva de afinidad.</p></div><button class="btn" data-view="resultado">Mi resultado</button></div>`;}
+function results(){const r=choiceTotals(),all= r.chosen+r.none;const pct=r.tt.length?Math.round(100*all/r.tt.length):0;const meters=r.pp.map(p=>`<div class="result-party"><div class="result-line"><span class="pl-left">${partyLabel(p)}</span><span class="count">${r.counts[p.id]} ${r.counts[p.id]===1?'materia':'materias'} ${r.chosen?`· ${Math.round(100*r.counts[p.id]/r.chosen)}% de elecciones`:''}</span></div><div class="result-meter"><span style="width:${r.chosen?100*r.counts[p.id]/r.chosen:0}%"></span></div></div>`).join('');const rows=r.tt.map(t=>{const p=byId[state.answers[t.id]],valid=p&&r.pp.some(x=>x.id===p.id)&&p.positions[t.id]&&match(p,t),none=state.answers[t.id]==='none';return `<div class="result-row"><div class="topline"><span>${escape(t.name)}</span><span class="${valid?'':'unanswered'}">${valid?partyLabel(p):none?'Sin preferencia':'Sin elegir'}</span></div>${valid?`<p>${escape(p.positions[t.id])}</p>${source(p,'Ver fuente')}`:''}</div>`}).join('');return titleBlock('Resumen de tus elecciones','Resultado descriptivo de las propuestas que has marcado, según los filtros activos.')+`<div class="callout"><b>Cómo interpretarlo.</b> Cada marca representa una materia en la que has escogido una propuesta. Un partido elegido en tres materias aparece con tres elecciones. No indica afinidad ideológica calculada, intención de voto ni calidad de sus medidas. No se ordenan las formaciones por preferencias.</div><div class="result-overview"><div class="result-tile"><strong>${r.chosen}</strong><span>Materias con partido elegido</span></div><div class="result-tile"><strong>${r.none}</strong><span>Sin preferencia expresa</span></div><div class="result-tile"><strong>${r.blank}</strong><span>Pendientes de responder</span></div></div>${r.outside?`<div class="callout"><b>${r.outside} elecciones guardadas fuera de los filtros actuales.</b> No intervienen en el recuento mostrado. Si vuelves a incluir esos partidos o materias, se mostrarán de nuevo.</div>`:''}<div class="result-columns"><section class="sheet result-panel"><h3>Distribución de tus marcas</h3><p>Frecuencia de elección por formación, en el orden del filtro. Porcentajes sobre las materias en las que has elegido un partido (${r.chosen}).</p>${meters||'<p>Selecciona al menos un partido.</p>'}</section><section class="sheet result-panel"><h3>Detalle de las ${r.tt.length} materias visibles</h3><p>Revisa exactamente qué propuesta elegiste en cada apartado.</p>${rows||'<p>No hay materias con propuestas visibles.</p>'}</section></div><div class="answers-cta"><div><strong>${all} de ${r.tt.length} materias revisadas · ${pct}%</strong><p>Siempre puedes volver a elegir o modificar cualquier respuesta.</p></div><div class="smallactions"><button class="btn" data-view="cuestionario">Editar respuestas</button><button class="btn primary" data-export-choices>Exportar elecciones CSV</button><button class="btn" data-print-result>Imprimir</button></div></div>${state.confirmReset?`<div class="reset-confirm"><strong>¿Borrar todas tus elecciones guardadas?</strong><button class="btn" data-reset-confirm>Sí, borrar</button><button class="btn" data-reset-cancel>Cancelar</button></div>`:`<div style="text-align:right;margin-top:12px"><button class="inlineaction" data-reset-prompt>Borrar mis elecciones</button></div>`}`;}
+function choicesCSV(){const r=choiceTotals();const rows=[['Materia','Elección','Propuesta resumida','Estado de documento','Fuente oficial']];for(const t of r.tt){const a=state.answers[t.id],p=byId[a];const valid=p&&r.pp.some(x=>x.id===a)&&p.positions[t.id]&&match(p,t);rows.push([t.name,valid?p.name:a==='none'?'Sin preferencia':'Sin elegir',valid?p.positions[t.id]:'',valid?statusNames[p.status]:'',valid?p.url:'']);}const csv='\ufeff'+rows.map(row=>row.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('Mis_elecciones_29N_2026.csv',csv,'text/csv;charset=utf-8');}
+function byParty(){let p=byId[state.party]||parties[0];let cards=topics.filter(t=>p.positions[t.id]&&match(p,t));return titleBlock('Ficha por partido','Consulta las propuestas de una formación, organizadas por materia.')+`<div class="toolbar screenonly"><label class="textsub">Seleccionar partido <select id="chooseParty" style="margin-left:8px;border:1px solid #d2dce6;padding:9px 10px;border-radius:9px;background:white;color:#213752;max-width:260px">${parties.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${escape(x.name)}</option>`).join('')}</select></label></div><article class="sheet"><div class="profilehead"><div class="bigavatar">${escape(p.short)}</div><div><h2>${escape(p.name)}</h2><div class="meta">${escape(p.scope)} · ${p.date?`Documento: ${escape(p.date)} · `:''}${statusBadge(p)}</div><div class="textsub">${escape(p.desc)}</div><div style="margin-top:11px">${source(p,'Abrir documento original')} ${p.also?` · <a target="_blank" rel="noopener noreferrer" class="sourcelink" href="${escape(p.also)}">Página alternativa ↗</a>`:''}</div></div></div><div class="profile-content"><div class="profile-grid">${cards.length?cards.map(t=>`<div class="profileitem"><h4>${escape(t.name)}</h4><p>${escape(p.positions[t.id])}</p></div>`).join(''):empty('Sin resúmenes para mostrar','Esta edición no dispone de medidas verificadas de esta formación o la búsqueda no ha encontrado coincidencias.')}</div></div></article>`}
+function fuentes(){return titleBlock('Fuentes y documentos','Inventario de páginas y programas consultados para el 29N de 2026.')+`<div class="callout"><b>Convención documental:</b> «Programa 2026» indica un documento electoral íntegro; «Bases» o «Propuestas parciales» no deben confundirse con él; «Acceso restringido» significa que no pudimos contrastar directamente el contenido del PDF.</div><div class="sheet">${parties.map(p=>`<div class="filerow"><div style="max-width:730px"><h4>${escape(p.name)} · ${statusBadge(p)}</h4><p><strong>${escape(p.source)}</strong><br>${escape(p.desc)}</p></div><div class="filebuttons"><a target="_blank" rel="noopener noreferrer" href="${escape(p.url)}">Documento ↗</a>${p.also?`<a target="_blank" rel="noopener noreferrer" href="${escape(p.also)}">Web oficial ↗</a>`:''}</div></div>`).join('')}</div>`;}
+function method(){return `<section class="sheet method"><h2>Metodología y límites</h2><p>El objetivo es <strong>comparar propuestas documentadas</strong> de los partidos que concurren a las elecciones generales del 29 de noviembre de 2026. No evaluamos su bondad, su grado de ejecución ni sus posibilidades electorales y no elaboramos recomendaciones de voto.</p><h3>1. Fuentes primarias</h3><p>Se priorizan los PDF electorales alojados en los dominios de las candidaturas. Cuando no se ha podido consultar el PDF por una limitación técnica, se marca el acceso y, si existe, se utiliza la página oficial de campaña con propuestas textuales. Las propuestas de 2023 no se sustituyen automáticamente por las de 2026.</p><h3>2. Síntesis por asuntos</h3><p>Los textos son <strong>resúmenes editoriales</strong> y no transcripciones literales. En cada celda se enlaza al documento de origen para que puedas comprobar la redacción exacta. Agrupamos medidas de distintos apartados bajo una materia común; una celda no pretende recoger todas las propuestas de ese partido.</p><h3>3. Ausencia de datos ≠ ausencia de postura</h3><p>«Sin resumen contrastado» significa que esta edición todavía no ha incorporado información verificable para esa combinación de partido y asunto. Especialmente relevante para ERC (PDF con respuesta HTTP 403) y documentos de base o avances.</p><h3>4. Promesas no equivalen a viabilidad</h3><p>La aplicación compara lo que proponen los partidos. No estima costes, efectos presupuestarios, impacto real ni necesidad de acuerdo con comunidades autónomas, UE o reforma constitucional. Son cuestiones importantes que deben analizarse por separado.</p><h3>5. Privacidad y funcionamiento</h3><p>Esta web funciona <strong>sin cuenta, sin servidor y sin conexión</strong> una vez descargada. Todos los datos electorales están incluidos dentro del archivo. Las preferencias de filtros se guardan solo en el navegador mediante almacenamiento local, si está disponible. No hay analítica, publicidad ni servicios externos. La lista de fuentes abre enlaces de terceros solo si los pulsas.</p><h3>6. Actualizaciones</h3><p>Fotografía documental del <strong>19 de noviembre de 2026</strong>. El inventario no se actualiza solo: la incorporación de nuevos programas exige revisar el contenido y publicar una versión nueva. Puede haber modificaciones posteriores a esa fecha.</p><h3>7. Selecciones personales</h3><p>La opción «Elegir esta propuesta» permite marcar exactamente un partido por materia. Puedes cambiar la marca, dejar la materia sin contestar o elegir «Ninguna / sin preferencia». El recuento es una <strong>descripción aritmética de tus marcas explícitas</strong>, no un juicio sobre programas ni una sugerencia de voto. Si cambias los filtros, las marcas de partidos o materias ocultas no cuentan en el resumen visible, pero se mantienen en almacenamiento local. El archivo no envía esas marcas a ninguna entidad.</p><h3>8. Exportar e imprimir</h3><p>«CSV» exporta las combinaciones seleccionadas (partido, asunto, resumen, estado y URL oficial). «Imprimir» utiliza el diálogo del navegador; para una comparativa legible selecciona entre dos y cuatro partidos y elige impresión <strong>horizontal</strong>.</p></section>`}
+function render(){renderSidebar();$('appContent').innerHTML=state.view==='comparar'?compare():state.view==='cuestionario'?quiz():state.view==='resultado'?results():state.view==='partido'?byParty():state.view==='fuentes'?fuentes():method();save();}
+function setView(v){state.view=v;render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{
+const v=e.target.closest('[data-view]');if(v){setView(v.dataset.view);return}
+const t=e.target.closest('[data-topic]');if(t){const id=t.dataset.topic;state.topics=state.topics.includes(id)?state.topics.filter(x=>x!==id):[...state.topics,id];render();return}
+const l=e.target.closest('[data-layout]');if(l){state.layout=l.dataset.layout;render();return}
+const n=e.target.closest('[data-none]');if(n){const t=n.dataset.none;state.answers[t]=state.answers[t]==='none'?undefined:'none';if(!state.answers[t])delete state.answers[t];render();return}
+const j=e.target.closest('[data-qjump]');if(j){state.wizardIndex=Number(j.dataset.qjump);render();return}
+if(e.target.closest('[data-qprev]')){state.wizardIndex=Math.max(0,state.wizardIndex-1);render();return}
+if(e.target.closest('[data-qnext]')){const tt=eligibleTopics();if(state.wizardIndex>=tt.length-1)setView('resultado');else{state.wizardIndex++;render();}return}
+if(e.target.closest('[data-export-choices]')){choicesCSV();return}
+if(e.target.closest('[data-print-result]')){window.print();return}
+if(e.target.closest('[data-reset-prompt]')){state.confirmReset=true;render();return}
+if(e.target.closest('[data-reset-cancel]')){state.confirmReset=false;render();return}
+if(e.target.closest('[data-reset-confirm]')){state.answers={};state.wizardIndex=0;state.confirmReset=false;render();return}
+});
+document.addEventListener('change',e=>{
+const v=e.target.closest('[data-pick]');if(v){const t=v.dataset.pick,p=v.dataset.pickparty;state.answers[t]=v.checked?p:undefined;if(!state.answers[t])delete state.answers[t];render();return}
+const p=e.target.closest('[data-party]');if(p){let id=p.dataset.party;state.selected=p.checked?[...state.selected,id].slice(0,6):state.selected.filter(x=>x!==id);render();return}
+if(e.target.id==='onlyWith'){state.onlyWith=e.target.checked;render();return}
+if(e.target.id==='onlyFull'){state.onlyFull=e.target.checked;render();return}
+if(e.target.id==='chooseParty'){state.party=e.target.value;render();return}
+});
+$('search').addEventListener('input',e=>{let pos=e.target.selectionStart;state.q=e.target.value;render();let x=$('search');if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(err){}}});
+$('clearSearch').addEventListener('click',()=>{state.q='';render();$('search').focus()});
+$('clearParties').addEventListener('click',()=>{state.selected=[];render()});
+$('allTopics').addEventListener('click',()=>{state.topics=topics.map(t=>t.id);render()});
+$('big4').addEventListener('click',()=>{state.selected=['PP','PSOE','VOX','FA'];render()});
+$('allBasque').addEventListener('click',()=>{state.selected=['PNV','BILDU','PSOE','PP','FA','VOX'];render()});
+$('allDoc').addEventListener('click',()=>{state.selected=parties.filter(p=>allowedFull.has(p.status)).slice(0,6).map(p=>p.id);render()});
+$('printTop').addEventListener('click',()=>window.print());
+$('toggleFilters').addEventListener('click',()=>{const pane=$('filters');const isOpen=pane.classList.toggle('open');$('toggleFilters').setAttribute('aria-expanded',String(isOpen));$('toggleFilters').querySelector('span').textContent=isOpen?'Ocultar ▴':'Mostrar ▾';});
+function download(filename,text,mime){let blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function csvExport(){let rows=[['Partido','Ámbito','Estado documental','Materia','Propuesta (síntesis)','Documento oficial','URL oficial']];let pp=state.view==='partido'?[byId[state.party]]:currentParties();let tt=state.view==='partido'?topics:allTopics();for(let p of pp)for(let t of tt){if(!match(p,t))continue;let value=p.positions[t.id]||'';if(!value&&state.onlyWith)continue;rows.push([p.name,p.scope,statusNames[p.status],t.name,value,p.source,p.url]);}let csv='\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('Comparativa_29N_2026.csv',csv,'text/csv;charset=utf-8')}
+$('csvTop').addEventListener('click',()=>state.view==='resultado'?choicesCSV():csvExport());
+render();
+})();
+</script>
+</body>
+</html>
